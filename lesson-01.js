@@ -5,7 +5,7 @@
 // as code and comments. The site work happens in the stretch-records folder.
 //
 // Step 4: how many requests did the single page load make? List three by name.
-// 9 requests. Index.html, styles.css, script.js,artist.json
+// 18 requests. Index.html, styles.css, script.js,artist.json
 // Step 6: which files changed when you added the sixth artist, which did not,
 // and why is that separation the point?
 //only the artist.json file changed all other files did not change. The script fetches whatever is in the json file, this separates the code from the data
