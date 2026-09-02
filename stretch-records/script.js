@@ -9,17 +9,69 @@
 const statusBox = document.querySelector(".status");
 statusBox.textContent = "Loading artists...";
 
-setTimeout(() => {
+/*setTimeout(() => {
   fetch("artists.json")
     .then((response) => response.json())
     .then((artists) => {
-      statusBox.textContent = "";
       renderCards(artists);
+    })
+    .catch((error) => {
+      statusBox.textContent = "Load failed.";
+      console.error(error);
+    })
+    .finally(() => {
+      statusBox.textContent = "";
     });
-}, 2000);
+}, 2000);*/
 
 const cardArea = document.querySelector(".cards");
+//Rewrite the loader using the async/wait
+async function loadArtists() {
+  try {
+    const response = await fetch("artists.json");
+    const artists = await response.json();
 
+    renderCards(artists);
+  } catch (error) {
+    statusBox.textContent = "Sorry, we couldn't load the artists.";
+    console.error(error);
+  } finally {
+    console.log("Artist loading finished.");
+  }
+}
+loadArtists();
+//custom error class
+class MissingDataError extends Error {
+  constructor(field) {
+    super("Required data is missing " + field);
+    this.name = "MissingDataError";
+  }
+}
+//checking function
+function checkArtist(artist) {
+  if (!artist.name) {
+    throw new MissingDataError("name");
+  }
+  return artist;
+}
+//throwing
+try {
+  checkArtist({
+    genre: "Afrobeats",
+    total: "14:08",
+  });
+} catch (error) {
+  console.error(error.message);
+}
+//Rethrowing
+/*async function loadHomePage() {
+  try {
+    await loadArtists();
+  } catch (error) {
+    throw new Error(Artist failed to load. Please refresh the page " + error.message);
+  }
+}
+loadHomePage();*/
 // Every artist currently on the page, whatever the data's source. renderCards
 // maintains this list, so the shuffle button and the form keep working no
 // matter where the artists came from.
